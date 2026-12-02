@@ -1,0 +1,171 @@
+<!--
+  조리원비 계산기 (블로거 글 2-372-32.html 에 넣는 조각) · 2026-11-27 브리3
+  사장님 "다 ㄱ"(11-27): 계산기 + 계산 바로 아래·글 맨 위 상담 버튼(/chat), 묻는 건 출산 예정 달·나이만.
+  넣는 법(블로거 HTML 보기):
+   [조각 A] 글 맨 위, 1절 제목 바로 앞
+   [조각 B] 4절 계산(372−200−140=32) 바로 뒤
+  숫자는 블로거 글에 있는 것만: 평균 372만 원, 첫만남이용권 첫째 200만·둘째부터 300만,
+  담보 하루 (요금−1만 원)×70%, 하루 최대 10만 원, 14일 한도, 가입 1년 뒤부터, 출생신고된 출산, 예시 보험료 여 35세 월 9,799원.
+-->
+
+<!-- ===== 조각 A: 글 맨 위 ===== -->
+<div style="margin:0 0 28px;padding:18px 18px 16px;border-radius:14px;background:#fff7e0;border:2px solid #ffd640;font-family:'Pretendard','Apple SD Gothic Neo','Malgun Gothic',sans-serif;color:#18181b;line-height:1.55;">
+  <div style="font-size:17px;font-weight:800;margin-bottom:6px;">출산 예정 달이랑 나이만 보내 주세요</div>
+  <div style="font-size:15px;margin-bottom:12px;">내 보험료랑 '가입 1년 조건'에 맞는지 카톡으로 바로 알려 드려요.</div>
+  <a href="https://pf.kakao.com/_qtlCX/chat" target="_blank" rel="noopener" style="display:block;text-align:center;padding:14px 10px;border-radius:10px;background:#fee500;color:#191919;font-size:16px;font-weight:800;text-decoration:none;">💬 내 나이 보험료 받아 보기</a>
+  <a href="#jw-calc" style="display:block;text-align:center;margin-top:10px;font-size:14px;color:#55555f;text-decoration:underline;">먼저 내 조리원비 계산해 보기 ↓</a>
+</div>
+
+<!-- ===== 조각 B: 4절 계산 바로 뒤 ===== -->
+<div id="jw-calc" style="margin:28px 0;padding:20px 18px;border-radius:16px;background:#faf7f0;border:1px solid #e1dcd0;font-family:'Pretendard','Apple SD Gothic Neo','Malgun Gothic',sans-serif;color:#18181b;line-height:1.5;">
+  <div style="font-size:19px;font-weight:800;margin-bottom:4px;">🧮 내 조리원비 계산기</div>
+  <div style="font-size:13.5px;color:#5f5f69;margin-bottom:16px;">세 가지만 고르면 내가 내는 돈이 나와요.</div>
+
+  <label style="display:block;font-size:14.5px;font-weight:700;margin-bottom:6px;">① 조리원 2주 요금</label>
+  <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;">
+    <input id="jw-fee" type="number" inputmode="numeric" min="0" step="1" value="372" style="flex:1;min-width:0;font-size:17px;padding:10px 12px;border:1px solid #cfc9bb;border-radius:10px;background:#fff;color:#18181b;">
+    <span style="font-size:15px;">만 원</span>
+  </div>
+  <div style="font-size:12.5px;color:#7a7a84;margin-bottom:14px;">기본값 372만 원 = 전국 일반실 2주 평균</div>
+
+  <label style="display:block;font-size:14.5px;font-weight:700;margin-bottom:6px;">② 몇째 아이인가요?</label>
+  <div style="display:flex;gap:8px;margin-bottom:14px;">
+    <label style="flex:1;display:flex;align-items:center;justify-content:center;gap:6px;padding:10px;border:1px solid #cfc9bb;border-radius:10px;background:#fff;font-size:15px;cursor:pointer;"><input type="radio" name="jw-order" value="1" checked> 첫째</label>
+    <label style="flex:1;display:flex;align-items:center;justify-content:center;gap:6px;padding:10px;border:1px solid #cfc9bb;border-radius:10px;background:#fff;font-size:15px;cursor:pointer;"><input type="radio" name="jw-order" value="2"> 둘째부터</label>
+  </div>
+
+  <label style="display:block;font-size:14.5px;font-weight:700;margin-bottom:6px;">③ 출산 예정 달</label>
+  <select id="jw-due" style="width:100%;font-size:16px;padding:10px 12px;border:1px solid #cfc9bb;border-radius:10px;background:#fff;color:#18181b;margin-bottom:18px;"></select>
+
+  <div id="jw-result" style="padding:16px;border-radius:12px;background:#fff;border:2px solid #18181b;">
+    <div id="jw-rows" style="font-size:14.5px;"></div>
+    <div style="border-top:2px solid #18181b;margin:10px 0 8px;"></div>
+    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;">
+      <span id="jw-pay-label" style="font-size:16px;font-weight:800;">내가 내는 돈</span>
+      <span id="jw-pay" style="font-size:26px;font-weight:900;background:linear-gradient(transparent 55%,#ffd640 55%);padding:0 4px;"></span>
+    </div>
+    <div id="jw-cond" style="margin-top:14px;padding:12px;border-radius:10px;font-size:15px;font-weight:700;"></div>
+  </div>
+
+  <div style="margin-top:16px;">
+    <label style="display:block;font-size:14.5px;font-weight:700;margin-bottom:6px;">내 나이 (보험료 받아 볼 때만)</label>
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">
+      <input id="jw-age" type="number" inputmode="numeric" min="15" max="60" placeholder="예: 33" style="flex:1;min-width:0;font-size:17px;padding:10px 12px;border:1px solid #cfc9bb;border-radius:10px;background:#fff;color:#18181b;">
+      <span style="font-size:15px;">세</span>
+    </div>
+    <a id="jw-cta" href="https://pf.kakao.com/_qtlCX/chat" target="_blank" rel="noopener" style="display:block;text-align:center;padding:15px 10px;border-radius:10px;background:#fee500;color:#191919;font-size:17px;font-weight:800;text-decoration:none;">💬 내 나이 보험료 받아 보기</a>
+    <div id="jw-copy-note" style="font-size:12.5px;color:#7a7a84;margin-top:6px;text-align:center;">누르면 보낼 말이 복사돼요. 카톡 대화창에 붙여 넣기만 하세요.</div>
+    <div style="font-size:12.5px;color:#7a7a84;margin-top:4px;text-align:center;">보험료 예시: 여성 35세 월 9,799원 (아래 상품 예시 기준, 나이·담보에 따라 달라요)</div>
+  </div>
+
+  <div style="margin-top:16px;font-size:11.5px;color:#7a7a84;line-height:1.6;">
+    · 담보는 하루 (조리원 하루 요금 − 1만 원) × 70%, 하루 최대 10만 원, 14일까지로 계산했어요.<br>
+    · 가입하고 1년이 지나야 시작되고, 출생신고된 출산만 받아요. 여성분만 가입할 수 있어요.<br>
+    · 실제 금액은 조리원 요금·출생 순서·가입 담보에 따라 달라요. 보험사 인수 기준에 따라 가입이 거절될 수 있어요.<br>
+    · 상품 예시: 한화손해보험 시그니처 여성 건강보험4.0, 출산후산후조리원비용(14일 한도, 10년 갱신형). 가입 전 상품설명서와 약관을 꼭 읽어 보세요.<br>
+    · 브리온자산관리 · (주)원금융서비스 보험대리점 소속 (등록번호 2019020052호)
+  </div>
+</div>
+
+<script>
+(function () {
+  var fee = document.getElementById('jw-fee');
+  var due = document.getElementById('jw-due');
+  var age = document.getElementById('jw-age');
+  var rows = document.getElementById('jw-rows');
+  var pay = document.getElementById('jw-pay');
+  var payLabel = document.getElementById('jw-pay-label');
+  var cond = document.getElementById('jw-cond');
+  var cta = document.getElementById('jw-cta');
+  var note = document.getElementById('jw-copy-note');
+  if (!fee || !due) return;
+
+  var now = new Date();
+  var nowIdx = now.getFullYear() * 12 + now.getMonth();
+  var opt0 = document.createElement('option');
+  opt0.value = 'plan'; opt0.textContent = '아직 계획 중이에요';
+  due.appendChild(opt0);
+  for (var i = 0; i <= 36; i++) {
+    var idx = nowIdx + i;
+    var o = document.createElement('option');
+    o.value = String(idx);
+    o.textContent = Math.floor(idx / 12) + '년 ' + (idx % 12 + 1) + '월';
+    due.appendChild(o);
+  }
+
+  function man(won) {
+    var v = Math.round(won / 1000) / 10;
+    return (v % 1 === 0 ? v.toFixed(0) : v.toFixed(1)).replace(/\B(?=(\d{3})+(?!\d))/g, ',') + '만 원';
+  }
+  function order() {
+    var r = document.querySelector('input[name="jw-order"]:checked');
+    return r ? r.value : '1';
+  }
+  function row(a, b, color) {
+    return '<div style="display:flex;justify-content:space-between;gap:8px;padding:3px 0;"><span>' + a +
+      '</span><span style="font-weight:800;' + (color ? 'color:' + color + ';' : '') + '">' + b + '</span></div>';
+  }
+  function dueText() {
+    if (due.value === 'plan') return '계획 중';
+    var idx = parseInt(due.value, 10);
+    return Math.floor(idx / 12) + '년 ' + (idx % 12 + 1) + '월';
+  }
+
+  function calc() {
+    var f = Math.max(0, parseFloat(fee.value) || 0) * 10000;
+    var first = order() === '1' ? 2000000 : 3000000;
+    var daily = f / 14;
+    var perDay = Math.min(Math.max((daily - 10000) * 0.7, 0), 100000);
+    var ins = Math.floor(perDay) * 14;
+    var tooSoon = due.value !== 'plan' && (parseInt(due.value, 10) - nowIdx) < 12;
+    if (tooSoon) ins = 0;
+    var left = f - first - ins;
+
+    rows.innerHTML =
+      row('조리원 2주 요금', man(f)) +
+      row('첫만남이용권 (' + (order() === '1' ? '첫째' : '둘째부터') + ')', '− ' + man(first), '#d64062') +
+      (tooSoon
+        ? row('조리원 비용 담보 (보험)', '이번엔 0원', '#7a7a84')
+        : row('조리원 비용 담보 (보험)', '− ' + man(ins), '#d64062'));
+
+    if (left > 0) { payLabel.textContent = '내가 내는 돈'; pay.textContent = man(left); }
+    else { payLabel.textContent = '내가 내는 돈 0원, 오히려'; pay.textContent = man(-left) + ' 남아요'; }
+
+    var ok = '#e8f7ec', okB = '#2f9e55', no = '#fdecef', noB = '#d64062', mid = '#fff6db', midB = '#c99400';
+    var msg, bg, bd;
+    if (due.value === 'plan') {
+      msg = '\u2705 지금 가입하면 1년 뒤부터 받을 수 있어요. 계획 중일 때가 가장 좋아요.'; bg = ok; bd = okB;
+    } else {
+      var diff = parseInt(due.value, 10) - nowIdx;
+      if (diff > 12) { msg = '\u2705 지금 가입하면 이번 출산에 받을 수 있는 시기예요. (가입 1년 뒤 출산)'; bg = ok; bd = okB; }
+      else if (diff === 12) { msg = '\u26a0\ufe0f 딱 1년 경계예요. 가입일과 출산 예정일을 날짜로 맞춰 봐야 해요.'; bg = mid; bd = midB; }
+      else { msg = '\u274c 이번 출산은 1년 조건이 안 돼요. 다음 출산부터 받을 수 있어요. (첫만남이용권은 그대로 받아요)'; bg = no; bd = noB; }
+    }
+    cond.textContent = msg;
+    cond.style.background = bg;
+    cond.style.border = '1px solid ' + bd;
+  }
+
+  function message() {
+    var a = parseInt(age.value, 10);
+    return '조리원비 계산기 보고 연락드려요.\n출산 예정: ' + dueText() + '\n나이: ' + (a ? a + '세' : '(입력 안 함)') + '\n제 보험료랑 1년 조건 되는지 알려 주세요.';
+  }
+
+  cta.addEventListener('click', function () {
+    var t = message();
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(t).then(function () {
+          note.textContent = '복사됐어요 \u2705 카톡 대화창에 붙여 넣고 보내 주세요.';
+        }, function () {});
+      }
+    } catch (e) {}
+  });
+
+  fee.addEventListener('input', calc);
+  due.addEventListener('change', calc);
+  var radios = document.querySelectorAll('input[name="jw-order"]');
+  for (var k = 0; k < radios.length; k++) radios[k].addEventListener('change', calc);
+  calc();
+})();
+</script>
